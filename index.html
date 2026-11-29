@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#100c10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>FilmAz</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{--bg:#100c10;--sf:#1b141b;--sf2:#261c26;--ln:#3a2c3a;--tx:#f3ece4;--mu:#a2929f;--gold:#e9b44c;--red:#c8323c;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
@@ -17,6 +19,7 @@ a{color:inherit;text-decoration:none}
 header{display:flex;align-items:center;justify-content:center;padding:18px 16px 6px;border-bottom:1px solid var(--ln)}
 .logo{font:700 30px/1 Georgia,"Times New Roman",serif;letter-spacing:.5px;padding-bottom:12px}
 .logo b{color:var(--gold);font-style:italic}
+.logo{display:flex;align-items:center;gap:10px}.logo img{border-radius:8px}
 main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
 .bar{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
 input,select,textarea{width:100%;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;font:inherit}
@@ -72,7 +75,7 @@ input::placeholder,textarea::placeholder{color:var(--mu)}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#">Film<b>Az</b></a></header>
+<header><a class="logo" href="#"><img src="icon-192.png" alt="" width="34" height="34">Film<b>Az</b></a></header>
 <main id="app"></main>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
@@ -235,6 +238,7 @@ function loginView(){
   };
 }
 
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 window.addEventListener("hashchange", route);
 route();
 </script>
