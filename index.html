@@ -94,7 +94,7 @@ let db = null;
 try { if (!SUPABASE_URL.includes("PASTE") && window.supabase) db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) {}
 
 let movies = [], loaded = false, q = "", g = "Hamısı", editId = null, tt;
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2800)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),t.length>40?7000:2800)}
 
 async function load(){
   const {data,error} = await db.from("movies_with_stats").select("*").order("created_at",{ascending:false});
@@ -177,7 +177,7 @@ async function adminView(){
   const {data:{session}} = await db.auth.getSession();
   if (!session) return loginView();
   await load();
-  app.innerHTML = `<div class="ah"><h2>Admin paneli</h2><button class="btn ghost sm" id="out">Çıxış</button></div>
+  app.innerHTML = `<div class="ah"><div><h2>Admin paneli</h2><small style="color:var(--mu)">${esc(session.user.email)}</small></div><button class="btn ghost sm" id="out">Çıxış</button></div>
   <form class="form" id="f"><h3 id="ft">Yeni film əlavə et</h3>
   <label>Film adı<input id="t" required maxlength="120"></label>
   <label>Tək cümləlik xülasə<textarea id="s" rows="2" required maxlength="200"></textarea></label>
@@ -207,7 +207,7 @@ async function adminView(){
     const v = {title:$("#t").value.trim(), summary:$("#s").value.trim(), genre:$("#gn").value, poster_url:$("#p").value.trim(), video_url:$("#v").value.trim()};
     if (!safeUrl(v.poster_url) || !safeUrl(v.video_url)) { toast("URL http:// və ya https:// ilə başlamalıdır"); return; }
     const r = editId ? await db.from("movies").update(v).eq("id", editId).select() : await db.from("movies").insert(v).select();
-    if (r.error || !r.data || !r.data.length) { toast("Xəta: icazə yoxdur və ya məlumat yanlışdır"); return; }
+    if (r.error || !r.data || !r.data.length) { toast("Xəta: " + (r.error ? r.error.message : "icazə yoxdur, admin e-poçtu uyğun deyil")); return; }
     toast(editId ? "Film yeniləndi" : "Film əlavə olundu");
     editId = null; loaded = false; adminView();
   };
@@ -220,7 +220,7 @@ async function adminView(){
     }
     if (de && confirm("Bu film silinsin?")) {
       const r = await db.from("movies").delete().eq("id", de.dataset.d).select();
-      if (r.error || !r.data || !r.data.length) { toast("Silmək mümkün olmadı"); return; }
+      if (r.error || !r.data || !r.data.length) { toast("Silmək olmadı: " + (r.error ? r.error.message : "icazə yoxdur")); return; }
       toast("Film silindi"); loaded = false; adminView();
     }
   };
