@@ -163,6 +163,15 @@ function movieView(id){
   };
 }
 
+async function cropPoster(file){
+  const u=URL.createObjectURL(file);
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+  const W=600,H=900,r=2/3;let sw=img.width,sh=img.height,sx=0,sy=0;
+  if(sw/sh>r){const nw=sh*r;sx=(sw-nw)/2;sw=nw}else{const nh=sw/r;sy=(sh-nh)/2;sh=nh}
+  const c=document.createElement("canvas");c.width=W;c.height=H;
+  c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,W,H);URL.revokeObjectURL(u);
+  return new Promise(ok=>c.toBlob(ok,"image/jpeg",0.85));
+}
 /* ---------- Admin ---------- */
 async function adminView(){
   const {data:{session}} = await db.auth.getSession();
@@ -173,13 +182,26 @@ async function adminView(){
   <label>Film adı<input id="t" required maxlength="120"></label>
   <label>Tək cümləlik xülasə<textarea id="s" rows="2" required maxlength="200"></textarea></label>
   <label>Janr<select id="gn">${GENRES.map(x => `<option>${esc(x)}</option>`).join("")}</select></label>
-  <label>Afişa URL (2:3 şəkil)<input id="p" type="url" required placeholder="https://..."></label>
+  <label>Afişa (qalereyadan seç)<input id="pf" type="file" accept="image/*"><small id="pst" style="color:var(--mu)">Şəkil avtomatik 2:3 ölçüsünə kəsilir.</small></label>
+  <label>Afişa URL (qalereyadan seçsəniz avtomatik dolur)<input id="p" type="url" required placeholder="https://..."></label>
   <label>Video URL (YouTube, Vimeo və ya .mp4)<input id="v" type="url" required placeholder="https://..."></label>
   <div style="display:flex;gap:10px"><button class="btn" id="sv" type="submit">Filmi əlavə et</button><button class="btn ghost" id="cn" type="button" hidden>Ləğv et</button></div></form>
   <div class="list" id="ls">${movies.length ? movies.map(m => `<div class="row"><img src="${esc(safeUrl(m.poster_url))}" alt="" onerror="this.removeAttribute('src')"><span>${esc(m.title)}</span><button class="btn ghost sm" data-e="${esc(m.id)}">Redaktə</button><button class="btn ghost sm" data-d="${esc(m.id)}">Sil</button></div>`).join("") : '<p class="msg">Hələ film yoxdur.</p>'}</div>`;
   $("#out").onclick = async () => { await db.auth.signOut(); location.hash = ""; };
   const reset = () => { editId = null; $("#f").reset(); $("#ft").textContent = "Yeni film əlavə et"; $("#sv").textContent = "Filmi əlavə et"; $("#cn").hidden = true; };
   $("#cn").onclick = reset;
+  $("#pf").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    $("#pst").textContent = "Yüklənir...";
+    try {
+      const blob = await cropPoster(f);
+      const name = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
+      const {error} = await db.storage.from("posters").upload(name, blob, {contentType: "image/jpeg", cacheControl: "31536000"});
+      if (error) throw error;
+      $("#p").value = db.storage.from("posters").getPublicUrl(name).data.publicUrl;
+      $("#pst").textContent = "Afişa yükləndi ✓";
+    } catch (err) { $("#pst").textContent = "Xəta: şəkil yüklənmədi (JPG/PNG seçin)"; }
+  };
   $("#f").onsubmit = async e => {
     e.preventDefault();
     const v = {title:$("#t").value.trim(), summary:$("#s").value.trim(), genre:$("#gn").value, poster_url:$("#p").value.trim(), video_url:$("#v").value.trim()};
