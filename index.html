@@ -127,6 +127,47 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .sk-play{aspect-ratio:16/9;border-radius:12px}
 @media(min-width:700px){.sk-hero{height:380px}}
 @media(prefers-reduced-motion:reduce){.sk-b{animation:none}}
+/* kartsız (təmiz) şəbəkə */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+.card{min-width:0}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card{background:none;border:0;border-radius:0;overflow:visible}
+.card:hover{transform:none;border-color:transparent}
+.card .poster{border-radius:12px;overflow:hidden;border:1px solid var(--ln);transition:transform .15s,border-color .15s}
+.card:hover .poster{transform:translateY(-3px);border-color:var(--gold)}
+.card .cb{padding:7px 2px 0;gap:0}
+.card .cb h3{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.rt{min-width:34px;text-align:center;color:#fff;background:#6b6b6b}
+.rt.g{background:#2e9d4f}.rt.y{background:#c89a2c}.rt.r{background:#c24848}
+@media(max-width:639px){main{padding-left:12px;padding-right:12px}.grid .cb{padding:7px 2px 0}.grid .cb h3{font-size:13px}.grid .rt{top:5px;right:5px;font-size:11px;padding:2px 6px;min-width:30px}}
+.card.sk .poster{border:0}
+.card.sk:hover .poster{transform:none;border-color:transparent}
+/* film səhifəsi */
+.mh{position:relative;height:220px;border-radius:14px;overflow:hidden;background:var(--sf)}
+.mhbg{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.5)}
+.mh::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,12,16,0) 35%,var(--bg));pointer-events:none}
+.mtop{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;z-index:2}
+.mact{display:flex;gap:10px}
+.cir{width:42px;height:42px;border-radius:50%;border:0;background:rgba(16,12,16,.7);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}
+.cir svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cir.on{color:var(--gold)}.cir.on svg{fill:currentColor}
+.watch{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:13px 26px;font:700 17px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.watch svg{width:18px;height:18px;fill:currentColor}
+.minfo{position:relative;z-index:1;display:flex;gap:14px;margin-top:-64px;padding:0 4px;align-items:flex-start}
+.mp{width:118px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);flex:none;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.mt{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:6px}
+.mt h1{font:700 clamp(20px,5vw,30px)/1.15 Georgia,serif}
+.mt .l{color:var(--mu);font-size:13px}.mt .l b{color:#d8ccd2;font-weight:500}
+.mt .ln{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:14px;color:#d8ccd2}
+.mt .ln svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--mu)}
+.mt .gen{color:var(--gold)}
+.hd{border:1.5px solid var(--mu);color:var(--mu);border-radius:4px;font:700 9px/1 system-ui,sans-serif;padding:2px 3px;flex:none}
+.rrow{display:flex;align-items:center;gap:10px;margin:20px 0 4px;flex-wrap:wrap}
+.bdg{display:inline-block;min-width:54px;text-align:center;font-weight:700;font-size:20px;padding:5px 12px;border-radius:10px;color:#fff;background:#6b6b6b}
+.bdg.g{background:#2e9d4f}.bdg.y{background:#c89a2c}.bdg.r{background:#c24848}
+.rn.mu{color:var(--mu);font-size:14px}
+.rh{font:700 20px/1.2 Georgia,serif;margin:14px 0 6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -207,7 +248,9 @@ async function route(){
 
 /* ---------- Ana səhifə, axtarış, sizin üçün ---------- */
 const rate = m => m.votes ? `★ ${Number(m.avg_rating).toFixed(1)}` : "★ —";
-const card = m => `<a class="card" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><button class="bm${isFav(m.id)?" on":""}" data-fav="${esc(m.id)}" aria-label="Saxla">${BM}</button><span class="rt">${rate(m)}</span></div><div class="cb"><h3>${esc(m.title)}</h3></div></a>`;
+const bcls = m => !m.votes ? "rt" : Number(m.avg_rating) >= 4 ? "rt g" : Number(m.avg_rating) >= 3 ? "rt y" : "rt r";
+const btxt = m => m.votes ? Number(m.avg_rating).toFixed(1) : "—";
+const card = m => `<a class="card" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><button class="bm${isFav(m.id)?" on":""}" data-fav="${esc(m.id)}" aria-label="Saxla">${BM}</button><span class="${bcls(m)}">${btxt(m)}</span></div><div class="cb"><h3>${esc(m.title)}</h3></div></a>`;
 function bindFav(el, again){
   el.onclick = e => {
     const b = e.target.closest("[data-fav]"); if (!b) return;
@@ -289,18 +332,48 @@ function player(u){
   if (/\.(mp4|webm|ogg|mov)(\?|#|$)/i.test(u)) return `<video controls playsinline preload="metadata" src="${esc(u)}"></video>`;
   return iframe(u);
 }
+const ICO = {
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  spk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
+};
 function showAvg(m){
-  $("#avg").innerHTML = m.votes ? `${Number(m.avg_rating).toFixed(1)}<small>/5</small>` : "—";
-  $("#lbl").textContent = m.votes ? "Qiymət ver:" : "İlk siz qiymət verin:";
+  const v = Number(m.avg_rating), b = $("#rb");
+  b.className = "bdg" + (!m.votes ? "" : v >= 4 ? " g" : v >= 3 ? " y" : " r");
+  b.textContent = m.votes ? v.toFixed(1) : "—";
+  $("#vc").textContent = m.votes ? m.votes + " səs" : "Hələ qiymət yoxdur";
 }
 function movieView(id){
   const m = movies.find(x => x.id === id);
   if (!m) { app.innerHTML = '<p class="msg">Film tapılmadı.</p><p style="text-align:center"><a class="btn" href="#home">Ana səhifə</a></p>'; return; }
   const mine = +ls.get("filmaz_r_" + id) || 0;
-  app.innerHTML = `<a class="back" href="#home" onclick="if(history.length>1){history.back();return false}">← Geri</a><div class="player">${player(m.video_url)}</div><div class="info"><h1>${esc(m.title)}</h1><div class="meta"><span class="tag">${esc(m.genre)}</span>${m.country ? `<span class="tag c">${esc(m.country)}</span>` : ""}<button class="btn ghost sm" id="fav"></button></div><div class="about"><div class="lbl">Film haqqında</div><p class="sum">${esc(m.summary)}</p></div><div class="rbox"><div class="avg" id="avg"></div><div><div class="lbl" id="lbl"></div><div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button data-s="${n}" class="${n<=mine?"on":""}" aria-label="${n} ulduz">★</button>`).join("")}</div></div></div></div>`;
+  const poster = esc(safeUrl(m.poster_url));
+  const top = [m.year, m.country, m.age].filter(Boolean).map(esc).join(", ");
+  const dur = m.duration ? esc(m.duration) + " dəq." : "";
+  const l1 = (dur || m.langs) ? `<div class="ln">${dur ? ICO.clock + "<span>" + dur + "</span>" : ""}${m.langs ? ICO.spk + "<span>" + esc(m.langs) + "</span>" : ""}</div>` : "";
+  const l2 = m.quality ? `<div class="ln"><span class="hd">HD</span><span>${esc(m.quality)}</span></div>` : "";
+  app.innerHTML = `<section class="mh"><img class="mhbg" src="${poster}" alt="" onerror="this.remove()">
+    <div class="mtop"><a class="cir" href="#home" aria-label="Geri" onclick="if(history.length>1){history.back();return false}">${ICO.back}</a><div class="mact"><button class="cir" id="fav" type="button">${BM}</button><button class="cir" id="shr" type="button" aria-label="Paylaş">${ICO.share}</button></div></div>
+    <button class="watch" id="watch" type="button">${ICO.play}Filmi izlə</button></section>
+  <div class="minfo"><img class="mp" src="${poster}" alt="${esc(m.title)}" onerror="this.removeAttribute('src')"><div class="mt">${top ? `<div class="l">${top}</div>` : ""}<h1>${esc(m.title)}</h1>${m.orig_title ? `<div class="l"><b>${esc(m.orig_title)}</b></div>` : ""}${l1}${l2}<div class="ln gen">${esc(m.genre)}</div></div></div>
+  <div class="rrow"><span id="rb" class="bdg">—</span><span class="rn">FilmAz</span><span class="rn mu" id="vc"></span></div>
+  <h3 class="rh">Filmə qiymət ver</h3>
+  <div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button data-s="${n}" class="${n<=mine?"on":""}" aria-label="${n} ulduz">★</button>`).join("")}</div>
+  <h3 class="rh" style="margin-top:22px">Film</h3>
+  <div class="player" id="plr">${player(m.video_url)}</div>
+  <h3 class="rh" style="margin-top:22px">Təsvir</h3>
+  <p class="sum">${esc(m.summary)}</p>`;
   showAvg(m);
-  const fb = $("#fav"), setF = () => { fb.textContent = isFav(id) ? "✓ Saxlanıb" : "Saxla"; };
+  const fb = $("#fav"), setF = () => { fb.classList.toggle("on", isFav(id)); fb.setAttribute("aria-label", isFav(id) ? "Saxlanıb" : "Saxla"); };
   setF(); fb.onclick = () => { toggleFav(id); setF(); toast(isFav(id) ? "“Sizin üçün” siyahısına əlavə olundu" : "Siyahıdan çıxarıldı"); };
+  $("#shr").onclick = async () => {
+    const url = location.href;
+    try { if (navigator.share) { await navigator.share({title: m.title, text: m.title + " - FilmAz", url}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); toast("Link kopyalandı"); } catch (e) { toast(url); }
+  };
+  $("#watch").onclick = () => { const pl = $("#plr"); pl.scrollIntoView({behavior: "smooth", block: "center"}); const v = pl.querySelector("video"); if (v) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } };
   const vid = document.querySelector(".player video");
   if (vid) {
     const p0 = getPos(id);
@@ -344,6 +417,12 @@ async function adminView(){
   <label>Tək cümləlik xülasə<textarea id="s" rows="2" required maxlength="200"></textarea></label>
   <label>Janr<select id="gn">${GENRES.map(x => `<option>${esc(x)}</option>`).join("")}</select></label>
   <label>Ölkə<select id="co"><option value="">Seçilməyib</option>${COUNTRIES.map(x => `<option>${esc(x)}</option>`).join("")}</select></label>
+  <label>Orijinal ad (istəyə bağlı)<input id="ot" maxlength="120"></label>
+  <label>İl<input id="yr" type="number" min="1900" max="2100" placeholder="2025"></label>
+  <label>Yaş həddi<input id="ag" maxlength="6" placeholder="12+"></label>
+  <label>Müddət (dəqiqə)<input id="du" type="number" min="1" max="600" placeholder="125"></label>
+  <label>Dillər<input id="lg" maxlength="60" placeholder="az, ru, en"></label>
+  <label>Keyfiyyət<input id="ql" maxlength="60" placeholder="1080p, 720p"></label>
   <label>Afişa (qalereyadan seç)<input id="pf" type="file" accept="image/*"><small id="pst" style="color:var(--mu)">Şəkil avtomatik 2:3 ölçüsünə kəsilir.</small></label>
   <label>Afişa URL (qalereyadan seçsəniz avtomatik dolur)<input id="p" type="url" required placeholder="https://..."></label>
   <label>Video URL (YouTube, Vimeo və ya .mp4)<input id="v" type="url" required placeholder="https://..."></label>
@@ -366,7 +445,7 @@ async function adminView(){
   };
   $("#f").onsubmit = async e => {
     e.preventDefault();
-    const v = {title:$("#t").value.trim(), summary:$("#s").value.trim(), genre:$("#gn").value, country:$("#co").value || null, poster_url:$("#p").value.trim(), video_url:$("#v").value.trim()};
+    const v = {title:$("#t").value.trim(), summary:$("#s").value.trim(), genre:$("#gn").value, country:$("#co").value || null, orig_title:$("#ot").value.trim() || null, year:+$("#yr").value || null, age:$("#ag").value.trim() || null, duration:+$("#du").value || null, langs:$("#lg").value.trim() || null, quality:$("#ql").value.trim() || null, poster_url:$("#p").value.trim(), video_url:$("#v").value.trim()};
     if (!safeUrl(v.poster_url) || !safeUrl(v.video_url)) { toast("URL http:// və ya https:// ilə başlamalıdır"); return; }
     const r = editId ? await db.from("movies").update(v).eq("id", editId).select() : await db.from("movies").insert(v).select();
     if (r.error || !r.data || !r.data.length) { toast("Xəta: " + (r.error ? r.error.message : "icazə yoxdur, admin e-poçtu uyğun deyil")); return; }
@@ -377,7 +456,7 @@ async function adminView(){
     const ed = e.target.closest("[data-e]"), de = e.target.closest("[data-d]");
     if (ed) {
       const m = movies.find(x => x.id === ed.dataset.e); if (!m) return;
-      editId = m.id; $("#t").value = m.title; $("#s").value = m.summary; $("#gn").value = m.genre; $("#co").value = m.country || ""; $("#p").value = m.poster_url; $("#v").value = m.video_url;
+      editId = m.id; $("#t").value = m.title; $("#s").value = m.summary; $("#gn").value = m.genre; $("#co").value = m.country || ""; $("#ot").value = m.orig_title || ""; $("#yr").value = m.year || ""; $("#ag").value = m.age || ""; $("#du").value = m.duration || ""; $("#lg").value = m.langs || ""; $("#ql").value = m.quality || ""; $("#p").value = m.poster_url; $("#v").value = m.video_url;
       $("#ft").textContent = "Filmi redaktə et"; $("#sv").textContent = "Yadda saxla"; $("#cn").hidden = false; window.scrollTo(0,0);
     }
     if (de && confirm("Bu film silinsin?")) {
