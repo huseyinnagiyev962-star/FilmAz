@@ -69,14 +69,71 @@ input::placeholder,textarea::placeholder{color:var(--mu)}
 .row{display:flex;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px}
 .row img{width:40px;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:var(--sf2)}
 .row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--gold);color:#1a1208;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--gold);color:#1a1208;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+
+:root{--blue:#00b5e2}
+main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.sec{font:700 20px/1.2 Georgia,serif;margin:6px 0 14px}.sec+.grid{margin-bottom:30px}
+.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.srow{display:flex;gap:10px}
+.fbtn{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:0 14px}
+.fbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fbtn.act{border-color:var(--blue);color:var(--blue)}
+.chips[hidden]{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.hero{position:relative;height:300px;border-radius:14px;overflow:hidden;border:1px solid var(--ln);margin-bottom:26px;background:var(--sf)}
+.hs{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s}
+.hs.on{opacity:1;pointer-events:auto}
+.hbg{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(22px) brightness(.45)}
+.hin{position:relative;display:flex;gap:16px;align-items:center;height:100%;padding:18px 18px 34px}
+.hp{height:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);flex:none}
+.ht{display:flex;flex-direction:column;gap:7px;align-items:flex-start;min-width:0}
+.ht h2{font:700 clamp(20px,4.5vw,32px)/1.15 Georgia,serif}
+.ht p{color:#e4d8de;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hr{color:var(--gold);font-weight:700}.hr small{color:var(--mu);font-weight:400}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px}
+.dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.4);transition:width .25s}
+.dots button.on{background:var(--blue);width:22px}
+@media(min-width:700px){.hero{height:380px}.hin{padding:28px 36px 40px}}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;margin-bottom:26px;scroll-snap-type:x proximity}
+.rc{flex:none;width:132px;scroll-snap-align:start}
+.rc .poster{border-radius:10px;overflow:hidden;border:1px solid var(--ln)}
+.rc h4{font-size:13px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc small{color:var(--mu);font-size:12px}
+.pg{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25)}
+.pg i{display:block;height:100%;background:var(--red)}
+.rx{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(16,12,16,.85);color:var(--tx);font-size:13px;cursor:pointer;padding:0}
+.bm{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(16,12,16,.85);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}
+.bm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.bm.on{color:var(--gold)}.bm.on svg{fill:currentColor}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:rgba(27,20,27,.97);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav[hidden]{display:none}
+#nav a{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;color:var(--mu);font-size:12px}
+#nav a.on{color:var(--blue);font-weight:600}
+#nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav a.on svg{fill:currentColor;fill-opacity:.2}
+.sk-b{background:linear-gradient(100deg,var(--sf) 30%,var(--sf2) 50%,var(--sf) 70%);background-size:200% 100%;animation:shim 1.3s linear infinite}
+@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+.sk-l{display:block;height:12px;border-radius:6px;margin-top:2px}
+.w70{width:70%}.w40{width:40%}.w90{width:90%}
+.card.sk:hover{transform:none;border-color:var(--ln)}
+.sk-hero{height:300px;border-radius:14px;margin-bottom:26px}
+.sk-h{width:180px;height:22px;border-radius:6px;margin:6px 0 14px}
+.sk-play{aspect-ratio:16/9;border-radius:12px}
+@media(min-width:700px){.sk-hero{height:380px}}
+@media(prefers-reduced-motion:reduce){.sk-b{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#"><img src="icon-192.png" alt="" width="34" height="34">Film<b>Az</b></a></header>
+<header><a class="logo" href="#home"><img src="icon-192.png" alt="" width="34" height="34">Film<b>Az</b></a></header>
 <main id="app"></main>
+<nav id="nav" aria-label="Naviqasiya">
+<a href="#home" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Əsas</span></a>
+<a href="#search" data-n="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Axtarış</span></a>
+<a href="#foryou" data-n="foryou"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Sizin üçün</span></a>
+</nav>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script>
@@ -89,7 +146,7 @@ const GENRES = ["Aksiyon","Komediya","Dram","Qorxu","Elmi-fantastika","Romantik"
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
-const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let uid = ls.get("filmaz_uid");
 if (!uid) { uid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "u" + Date.now() + Math.random().toString(36).slice(2); ls.set("filmaz_uid", uid); }
 
@@ -105,31 +162,110 @@ async function load(){
   movies = data || []; loaded = true;
 }
 
+const nav = $("#nav");
+nav.addEventListener("click", e => {
+  const a = e.target.closest("a[data-n]"); if (!a) return;
+  e.preventDefault();
+  const t = a.getAttribute("href");
+  if (location.hash === t) route(); else location.hash = t;
+});
+function setNav(n){ nav.hidden = n === null; document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.n === n)); }
+let favs = []; try { favs = JSON.parse(ls.get("filmaz_favs") || "[]"); } catch (e) {}
+const isFav = id => favs.includes(id);
+function toggleFav(id){ favs = isFav(id) ? favs.filter(x => x !== id) : [id, ...favs]; ls.set("filmaz_favs", JSON.stringify(favs)); }
+const BM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+
+const skCard = '<div class="card sk"><div class="poster sk-b"></div><div class="cb"><i class="sk-b sk-l w70"></i><i class="sk-b sk-l w40"></i><i class="sk-b sk-l w90"></i></div></div>';
+function skeleton(h){
+  const cards = n => '<div class="grid" aria-hidden="true">' + skCard.repeat(n) + '</div>';
+  if (h.startsWith("#film-")) return '<div class="sk-b sk-l" style="width:60px;margin:6px 0 14px"></div><div class="sk-b sk-play"></div><div class="sk-b sk-l" style="width:55%;height:26px;margin-top:18px"></div><div class="sk-b sk-l w90" style="margin-top:12px"></div>';
+  if (h === "#search") return '<div class="sk-b" style="height:46px;border-radius:10px;margin-bottom:20px"></div>' + cards(6);
+  if (h === "#foryou") return '<div class="sk-b sk-h"></div>' + cards(4);
+  return '<div class="sk-b sk-hero"></div><div class="sk-b sk-h"></div>' + cards(6);
+}
+
 async function route(){
   window.scrollTo(0,0);
-  if (!db) { app.innerHTML = '<p class="msg">Verilənlər bazası qoşulmayıb. index.html faylının başındakı SUPABASE_URL və SUPABASE_KEY dəyərlərini doldurun.</p>'; return; }
+  app.onclick = null;
+  clearInterval(heroT);
+  if (!db) { setNav(null); app.innerHTML = '<p class="msg">Verilənlər bazası qoşulmayıb. index.html faylının başındakı SUPABASE_URL və SUPABASE_KEY dəyərlərini doldurun.</p>'; return; }
   const h = location.hash;
-  if (h === "#admin") return adminView();
-  if (!loaded) { app.innerHTML = '<p class="msg">Yüklənir...</p>'; await load(); }
-  if (h.startsWith("#film-")) return movieView(h.slice(6));
-  homeView();
+  if (h === "#admin") { setNav(null); return adminView(); }
+  if (!loaded) { app.innerHTML = skeleton(h); await load(); }
+  if (h.startsWith("#film-")) { setNav(""); return movieView(h.slice(6)); }
+  if (h === "#search") { setNav("search"); return searchView(); }
+  if (h === "#foryou") { setNav("foryou"); return foryouView(); }
+  setNav("home"); homeView();
 }
 
-/* ---------- Ana səhifə ---------- */
+/* ---------- Ana səhifə, axtarış, sizin üçün ---------- */
 const rate = m => m.votes ? `★ ${Number(m.avg_rating).toFixed(1)} <small>(${m.votes})</small>` : "★ —";
-const card = m => `<a class="card" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><span class="rt">${rate(m)}</span></div><div class="cb"><h3>${esc(m.title)}</h3><span class="tag">${esc(m.genre)}</span><p>${esc(m.summary)}</p></div></a>`;
-
+const card = m => `<a class="card" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><button class="bm${isFav(m.id)?" on":""}" data-fav="${esc(m.id)}" aria-label="Saxla">${BM}</button><span class="rt">${rate(m)}</span></div><div class="cb"><h3>${esc(m.title)}</h3><span class="tag">${esc(m.genre)}</span><p>${esc(m.summary)}</p></div></a>`;
+function bindFav(el, again){
+  el.onclick = e => {
+    const b = e.target.closest("[data-fav]"); if (!b) return;
+    e.preventDefault(); toggleFav(b.dataset.fav);
+    toast(isFav(b.dataset.fav) ? "Saxlanıldı" : "Siyahıdan çıxarıldı");
+    if (again) again(); else b.classList.toggle("on", isFav(b.dataset.fav));
+  };
+}
+let heroT = null;
+const fmt = s => { s = Math.floor(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), c = s%60; return (h ? h + ":" + String(m).padStart(2,"0") : m) + ":" + String(c).padStart(2,"0"); };
+const getPos = id => { try { const p = JSON.parse(ls.get("filmaz_pos_" + id) || "null"); return p && p.t > 10 && p.d && p.t < p.d - 30 ? p : null; } catch (e) { return null; } };
+const rcard = (m, p) => `<a class="rc" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><button class="rx" data-clr="${esc(m.id)}" aria-label="Siyahıdan çıxar">✕</button><span class="pg"><i style="width:${Math.min(100, Math.round(p.t / p.d * 100))}%"></i></span></div><h4>${esc(m.title)}</h4><small>${fmt(p.t)} / ${fmt(p.d)}</small></a>`;
+function heroHTML(list){
+  return `<section class="hero" id="hero">${list.map((m, i) => `<div class="hs${i===0?" on":""}"><img class="hbg" src="${esc(safeUrl(m.poster_url))}" alt="" onerror="this.remove()"><div class="hin"><img class="hp" src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" onerror="this.remove()"><div class="ht"><span class="tag">${esc(m.genre)}</span><h2>${esc(m.title)}</h2><div class="hr">${rate(m)}</div><p>${esc(m.summary)}</p><a class="btn" href="#film-${esc(m.id)}">▶ İzlə</a></div></div></div>`).join("")}${list.length > 1 ? `<div class="dots">${list.map((m, i) => `<button data-d="${i}" class="${i===0?"on":""}" aria-label="${i+1}"></button>`).join("")}</div>` : ""}</section>`;
+}
+function initHero(n){
+  clearInterval(heroT);
+  const h = $("#hero"); if (!h || n < 2) return;
+  let cur = 0, x0 = null;
+  const go = i => { cur = (i + n) % n; h.querySelectorAll(".hs").forEach((x, k) => x.classList.toggle("on", k === cur)); h.querySelectorAll(".dots button").forEach((x, k) => x.classList.toggle("on", k === cur)); };
+  const run = () => { clearInterval(heroT); heroT = setInterval(() => { if (!document.body.contains(h)) { clearInterval(heroT); return; } go(cur + 1); }, 6000); };
+  h.querySelector(".dots").onclick = e => { const b = e.target.closest("[data-d]"); if (b) { go(+b.dataset.d); run(); } };
+  h.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive: true});
+  h.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) { go(cur + (dx < 0 ? 1 : -1)); run(); } });
+  run();
+}
 function homeView(){
-  app.innerHTML = `<div class="bar"><input id="q" type="search" placeholder="Film axtar..." value="${esc(q)}" autocomplete="off"><div class="chips" id="chips"></div></div><div class="grid" id="grid"></div>`;
+  const feat = [...movies].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 5);
+  const cont = movies.map(m => [m, getPos(m.id)]).filter(x => x[1]).sort((a, b) => b[1].ts - a[1].ts);
+  app.innerHTML = (feat.length ? heroHTML(feat) : "") +
+    (cont.length ? `<h2 class="sec">İzləməyə davam et</h2><div class="hscroll" id="cont">${cont.map(x => rcard(x[0], x[1])).join("")}</div>` : "") +
+    `<h2 class="sec">Bütün filmlər</h2><div class="grid" id="grid"></div>`;
+  if (feat.length) initHero(feat.length);
+  const c = $("#cont");
+  if (c) c.onclick = e => { const b = e.target.closest("[data-clr]"); if (!b) return; e.preventDefault(); ls.del("filmaz_pos_" + b.dataset.clr); homeView(); };
+  bindFav($("#grid")); draw();
+}
+const FI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>';
+function searchView(){
+  app.innerHTML = `<div class="bar"><div class="srow"><input id="q" type="search" placeholder="Film axtar..." value="${esc(q)}" autocomplete="off"><button class="btn ghost fbtn" id="ft" type="button" aria-expanded="false">${FI}<span id="ftl">Filtr</span></button></div><div class="chips wrap" id="chips" hidden></div></div><div class="grid" id="grid"></div>`;
   $("#q").oninput = e => { q = e.target.value; draw(); };
+  $("#ft").onclick = () => { const c = $("#chips"); c.hidden = !c.hidden; $("#ft").setAttribute("aria-expanded", String(!c.hidden)); };
   $("#chips").onclick = e => { const b = e.target.closest("[data-g]"); if (b) { g = b.dataset.g; draw(); } };
-  draw();
+  bindFav($("#grid")); draw(); $("#q").focus();
 }
 function draw(){
-  $("#chips").innerHTML = ["Hamısı", ...GENRES].map(x => `<button class="chip${x===g?" on":""}" data-g="${esc(x)}">${esc(x)}</button>`).join("");
-  const t = q.trim().toLocaleLowerCase("az");
-  const list = movies.filter(m => (g==="Hamısı" || m.genre===g) && (!t || m.title.toLocaleLowerCase("az").includes(t) || m.summary.toLocaleLowerCase("az").includes(t)));
+  const sr = !!$("#q");
+  if (sr) {
+    $("#chips").innerHTML = ["Hamısı", ...GENRES].map(x => `<button class="chip${x===g?" on":""}" data-g="${esc(x)}">${esc(x)}</button>`).join("");
+    $("#ftl").textContent = g === "Hamısı" ? "Filtr" : "Filtr: " + g;
+    $("#ft").classList.toggle("act", g !== "Hamısı");
+  }
+  const t = sr ? q.trim().toLocaleLowerCase("az") : "";
+  const list = movies.filter(m => (!sr || g==="Hamısı" || m.genre===g) && (!t || m.title.toLocaleLowerCase("az").includes(t) || m.summary.toLocaleLowerCase("az").includes(t)));
   $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p class="msg">${movies.length ? "Film tapılmadı." : "Hələ film əlavə olunmayıb."}</p>`;
+}
+function foryouView(){
+  const saved = favs.map(id => movies.find(m => m.id === id)).filter(Boolean);
+  const w = {};
+  saved.forEach(m => w[m.genre] = (w[m.genre] || 0) + 2);
+  movies.forEach(m => { const r = +ls.get("filmaz_r_" + m.id) || 0; if (r >= 4) w[m.genre] = (w[m.genre] || 0) + r - 2; });
+  const rest = movies.filter(m => !isFav(m.id)).sort((a,b) => (w[b.genre]||0) - (w[a.genre]||0) || b.avg_rating - a.avg_rating || b.votes - a.votes).slice(0, 12);
+  const taste = Object.keys(w).length > 0;
+  app.innerHTML = `<h2 class="sec">Saxladıqlarınız</h2><div class="grid">${saved.length ? saved.map(card).join("") : '<p class="msg">Hələ heç nə saxlamamısınız. Filmin üzərindəki işarəyə toxunun.</p>'}</div><h2 class="sec">${taste ? "Sizin üçün tövsiyələr" : "Ən yüksək qiymətli filmlər"}</h2><div class="grid">${rest.length ? rest.map(card).join("") : '<p class="msg">Başqa film yoxdur.</p>'}</div>`;
+  bindFav(app, foryouView);
 }
 
 /* ---------- Film səhifəsi ---------- */
@@ -149,10 +285,22 @@ function showAvg(m){
 }
 function movieView(id){
   const m = movies.find(x => x.id === id);
-  if (!m) { app.innerHTML = '<p class="msg">Film tapılmadı.</p><p style="text-align:center"><a class="btn" href="#">Ana səhifə</a></p>'; return; }
+  if (!m) { app.innerHTML = '<p class="msg">Film tapılmadı.</p><p style="text-align:center"><a class="btn" href="#home">Ana səhifə</a></p>'; return; }
   const mine = +ls.get("filmaz_r_" + id) || 0;
-  app.innerHTML = `<a class="back" href="#">← Geri</a><div class="player">${player(m.video_url)}</div><div class="info"><h1>${esc(m.title)}</h1><span class="tag">${esc(m.genre)}</span><p class="sum">${esc(m.summary)}</p><div class="rbox"><div class="avg" id="avg"></div><div><div class="lbl" id="lbl"></div><div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button data-s="${n}" class="${n<=mine?"on":""}" aria-label="${n} ulduz">★</button>`).join("")}</div></div></div></div>`;
+  app.innerHTML = `<a class="back" href="#home" onclick="if(history.length>1){history.back();return false}">← Geri</a><div class="player">${player(m.video_url)}</div><div class="info"><h1>${esc(m.title)}</h1><div class="meta"><span class="tag">${esc(m.genre)}</span><button class="btn ghost sm" id="fav"></button></div><p class="sum">${esc(m.summary)}</p><div class="rbox"><div class="avg" id="avg"></div><div><div class="lbl" id="lbl"></div><div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button data-s="${n}" class="${n<=mine?"on":""}" aria-label="${n} ulduz">★</button>`).join("")}</div></div></div></div>`;
   showAvg(m);
+  const fb = $("#fav"), setF = () => { fb.textContent = isFav(id) ? "✓ Saxlanıb" : "Saxla"; };
+  setF(); fb.onclick = () => { toggleFav(id); setF(); toast(isFav(id) ? "“Sizin üçün” siyahısına əlavə olundu" : "Siyahıdan çıxarıldı"); };
+  const vid = document.querySelector(".player video");
+  if (vid) {
+    const p0 = getPos(id);
+    if (p0) vid.addEventListener("loadedmetadata", () => { try { vid.currentTime = p0.t; } catch (e) {} toast("Qaldığınız yerdən davam edir"); }, {once: true});
+    let last = 0;
+    const save = () => { if (vid.duration && !isNaN(vid.duration)) ls.set("filmaz_pos_" + id, JSON.stringify({t: vid.currentTime, d: vid.duration, ts: Date.now()})); };
+    vid.addEventListener("timeupdate", () => { if (Date.now() - last > 5000) { last = Date.now(); save(); } });
+    vid.addEventListener("pause", save);
+    vid.addEventListener("ended", () => ls.del("filmaz_pos_" + id));
+  }
   $("#stars").onclick = async e => {
     const b = e.target.closest("button"); if (!b) return;
     const s = +b.dataset.s;
@@ -190,7 +338,7 @@ async function adminView(){
   <label>Video URL (YouTube, Vimeo və ya .mp4)<input id="v" type="url" required placeholder="https://..."></label>
   <div style="display:flex;gap:10px"><button class="btn" id="sv" type="submit">Filmi əlavə et</button><button class="btn ghost" id="cn" type="button" hidden>Ləğv et</button></div></form>
   <div class="list" id="ls">${movies.length ? movies.map(m => `<div class="row"><img src="${esc(safeUrl(m.poster_url))}" alt="" onerror="this.removeAttribute('src')"><span>${esc(m.title)}</span><button class="btn ghost sm" data-e="${esc(m.id)}">Redaktə</button><button class="btn ghost sm" data-d="${esc(m.id)}">Sil</button></div>`).join("") : '<p class="msg">Hələ film yoxdur.</p>'}</div>`;
-  $("#out").onclick = async () => { await db.auth.signOut(); location.hash = ""; };
+  $("#out").onclick = async () => { await db.auth.signOut(); location.hash = "#home"; };
   const reset = () => { editId = null; $("#f").reset(); $("#ft").textContent = "Yeni film əlavə et"; $("#sv").textContent = "Filmi əlavə et"; $("#cn").hidden = true; };
   $("#cn").onclick = reset;
   $("#pf").onchange = async e => {
