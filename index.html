@@ -49,6 +49,7 @@ input::placeholder,textarea::placeholder{color:var(--mu)}
 .info{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:18px}
 .info h1{font:700 clamp(26px,5vw,40px)/1.15 Georgia,serif}
 .sum{color:#d8ccd2;max-width:70ch}
+.about{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;width:100%;max-width:640px}.about .lbl{text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-bottom:6px}
 .rbox{display:flex;gap:18px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px 18px;width:100%;max-width:460px}
 .avg{font:700 40px/1 Georgia,serif;color:var(--gold);min-width:84px;text-align:center}
 .avg small{font-size:15px;color:var(--mu);font-family:system-ui}
@@ -199,8 +200,8 @@ async function route(){
 }
 
 /* ---------- Ana səhifə, axtarış, sizin üçün ---------- */
-const rate = m => m.votes ? `★ ${Number(m.avg_rating).toFixed(1)} <small>(${m.votes})</small>` : "★ —";
-const card = m => `<a class="card" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><button class="bm${isFav(m.id)?" on":""}" data-fav="${esc(m.id)}" aria-label="Saxla">${BM}</button><span class="rt">${rate(m)}</span></div><div class="cb"><h3>${esc(m.title)}</h3><span class="tag">${esc(m.genre)}</span><p>${esc(m.summary)}</p></div></a>`;
+const rate = m => m.votes ? `★ ${Number(m.avg_rating).toFixed(1)}` : "★ —";
+const card = m => `<a class="card" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><button class="bm${isFav(m.id)?" on":""}" data-fav="${esc(m.id)}" aria-label="Saxla">${BM}</button><span class="rt">${rate(m)}</span></div><div class="cb"><h3>${esc(m.title)}</h3></div></a>`;
 function bindFav(el, again){
   el.onclick = e => {
     const b = e.target.closest("[data-fav]"); if (!b) return;
@@ -214,7 +215,7 @@ const fmt = s => { s = Math.floor(s); const h = Math.floor(s/3600), m = Math.flo
 const getPos = id => { try { const p = JSON.parse(ls.get("filmaz_pos_" + id) || "null"); return p && p.t > 10 && p.d && p.t < p.d - 30 ? p : null; } catch (e) { return null; } };
 const rcard = (m, p) => `<a class="rc" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><button class="rx" data-clr="${esc(m.id)}" aria-label="Siyahıdan çıxar">✕</button><span class="pg"><i style="width:${Math.min(100, Math.round(p.t / p.d * 100))}%"></i></span></div><h4>${esc(m.title)}</h4><small>${fmt(p.t)} / ${fmt(p.d)}</small></a>`;
 function heroHTML(list){
-  return `<section class="hero" id="hero">${list.map((m, i) => `<div class="hs${i===0?" on":""}"><img class="hbg" src="${esc(safeUrl(m.poster_url))}" alt="" onerror="this.remove()"><div class="hin"><img class="hp" src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" onerror="this.remove()"><div class="ht"><span class="tag">${esc(m.genre)}</span><h2>${esc(m.title)}</h2><div class="hr">${rate(m)}</div><p>${esc(m.summary)}</p><a class="btn" href="#film-${esc(m.id)}">▶ İzlə</a></div></div></div>`).join("")}${list.length > 1 ? `<div class="dots">${list.map((m, i) => `<button data-d="${i}" class="${i===0?"on":""}" aria-label="${i+1}"></button>`).join("")}</div>` : ""}</section>`;
+  return `<section class="hero" id="hero">${list.map((m, i) => `<div class="hs${i===0?" on":""}"><img class="hbg" src="${esc(safeUrl(m.poster_url))}" alt="" onerror="this.remove()"><div class="hin"><img class="hp" src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" onerror="this.remove()"><div class="ht"><h2>${esc(m.title)}</h2><div class="hr">${rate(m)}</div><a class="btn" href="#film-${esc(m.id)}">▶ İzlə</a></div></div></div>`).join("")}${list.length > 1 ? `<div class="dots">${list.map((m, i) => `<button data-d="${i}" class="${i===0?"on":""}" aria-label="${i+1}"></button>`).join("")}</div>` : ""}</section>`;
 }
 function initHero(n){
   clearInterval(heroT);
@@ -281,13 +282,13 @@ function player(u){
 }
 function showAvg(m){
   $("#avg").innerHTML = m.votes ? `${Number(m.avg_rating).toFixed(1)}<small>/5</small>` : "—";
-  $("#lbl").textContent = m.votes ? `${m.votes} səs · Qiymət ver:` : "Hələ qiymət yoxdur · İlk siz verin:";
+  $("#lbl").textContent = m.votes ? "Qiymət ver:" : "İlk siz qiymət verin:";
 }
 function movieView(id){
   const m = movies.find(x => x.id === id);
   if (!m) { app.innerHTML = '<p class="msg">Film tapılmadı.</p><p style="text-align:center"><a class="btn" href="#home">Ana səhifə</a></p>'; return; }
   const mine = +ls.get("filmaz_r_" + id) || 0;
-  app.innerHTML = `<a class="back" href="#home" onclick="if(history.length>1){history.back();return false}">← Geri</a><div class="player">${player(m.video_url)}</div><div class="info"><h1>${esc(m.title)}</h1><div class="meta"><span class="tag">${esc(m.genre)}</span><button class="btn ghost sm" id="fav"></button></div><p class="sum">${esc(m.summary)}</p><div class="rbox"><div class="avg" id="avg"></div><div><div class="lbl" id="lbl"></div><div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button data-s="${n}" class="${n<=mine?"on":""}" aria-label="${n} ulduz">★</button>`).join("")}</div></div></div></div>`;
+  app.innerHTML = `<a class="back" href="#home" onclick="if(history.length>1){history.back();return false}">← Geri</a><div class="player">${player(m.video_url)}</div><div class="info"><h1>${esc(m.title)}</h1><div class="meta"><span class="tag">${esc(m.genre)}</span><button class="btn ghost sm" id="fav"></button></div><div class="about"><div class="lbl">Film haqqında</div><p class="sum">${esc(m.summary)}</p></div><div class="rbox"><div class="avg" id="avg"></div><div><div class="lbl" id="lbl"></div><div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button data-s="${n}" class="${n<=mine?"on":""}" aria-label="${n} ulduz">★</button>`).join("")}</div></div></div></div>`;
   showAvg(m);
   const fb = $("#fav"), setF = () => { fb.textContent = isFav(id) ? "✓ Saxlanıb" : "Saxla"; };
   setF(); fb.onclick = () => { toggleFav(id); setF(); toast(isFav(id) ? "“Sizin üçün” siyahısına əlavə olundu" : "Siyahıdan çıxarıldı"); };
