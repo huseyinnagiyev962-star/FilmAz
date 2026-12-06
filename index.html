@@ -58,9 +58,10 @@ input::placeholder,textarea::placeholder{color:var(--mu)}
 .avg small{font-size:15px;color:var(--mu);font-family:system-ui}
 .lbl{font-size:13px;color:var(--mu);margin-bottom:2px}
 .stars{display:flex}
-.stars button{background:none;border:0;font-size:34px;line-height:1;padding:2px 3px;color:#4b3b4b;cursor:pointer}
-.stars button.on{color:var(--gold)}
-@media(hover:hover){.stars:hover button{color:var(--gold)}.stars button:hover~button{color:#4b3b4b}}
+.stars button{background:none;border:0;line-height:0;padding:3px;cursor:pointer}
+.stars button svg{width:36px;height:36px;fill:none;stroke:#9a8a97;stroke-width:1.6;stroke-linejoin:round;transition:fill .12s,stroke .12s}
+.stars button.on svg{fill:var(--gold);stroke:var(--gold)}
+@media(hover:hover){.stars:hover button svg{fill:var(--gold);stroke:var(--gold)}.stars button:hover~button svg{fill:none;stroke:#9a8a97}}
 .btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
 .btn.ghost{background:transparent;border:1px solid var(--ln);color:var(--tx)}
 .btn.sm{padding:6px 12px;font-size:14px}
@@ -145,7 +146,7 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .card.sk:hover .poster{transform:none;border-color:transparent}
 /* film səhifəsi */
 .mh{position:relative;height:220px;border-radius:14px;overflow:hidden;background:var(--sf)}
-.mhbg{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.5)}
+.mhbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:blur(2px) brightness(.75);transform:scale(1.03)}
 .mh::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,12,16,0) 35%,var(--bg));pointer-events:none}
 .mtop{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;z-index:2}
 .mact{display:flex;gap:10px}
@@ -165,6 +166,7 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .hd{border:1.5px solid var(--mu);color:var(--mu);border-radius:4px;font:700 9px/1 system-ui,sans-serif;padding:2px 3px;flex:none}
 .rrow{display:flex;align-items:center;gap:10px;margin:20px 0 4px;flex-wrap:wrap}
 .bdg{display:inline-block;min-width:54px;text-align:center;font-weight:700;font-size:20px;padding:5px 12px;border-radius:10px;color:#fff;background:#6b6b6b}
+.bdg.im{background:#f5c518;color:#111}
 .bdg.g{background:#2e9d4f}.bdg.y{background:#c89a2c}.bdg.r{background:#c24848}
 .rn.mu{color:var(--mu);font-size:14px}
 .rh{font:700 20px/1.2 Georgia,serif;margin:14px 0 6px}
@@ -332,6 +334,7 @@ function player(u){
   if (/\.(mp4|webm|ogg|mov)(\?|#|$)/i.test(u)) return `<video controls playsinline preload="metadata" src="${esc(u)}"></video>`;
   return iframe(u);
 }
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.5l-5.4 2.9 1-6.1L3.2 10l6.1-.9z"/></svg>';
 const ICO = {
   back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
@@ -343,7 +346,6 @@ function showAvg(m){
   const v = Number(m.avg_rating), b = $("#rb");
   b.className = "bdg" + (!m.votes ? "" : v >= 4 ? " g" : v >= 3 ? " y" : " r");
   b.textContent = m.votes ? v.toFixed(1) : "—";
-  $("#vc").textContent = m.votes ? m.votes + " səs" : "Hələ qiymət yoxdur";
 }
 function movieView(id){
   const m = movies.find(x => x.id === id);
@@ -358,9 +360,9 @@ function movieView(id){
     <div class="mtop"><a class="cir" href="#home" aria-label="Geri" onclick="if(history.length>1){history.back();return false}">${ICO.back}</a><div class="mact"><button class="cir" id="fav" type="button">${BM}</button><button class="cir" id="shr" type="button" aria-label="Paylaş">${ICO.share}</button></div></div>
     <button class="watch" id="watch" type="button">${ICO.play}Filmi izlə</button></section>
   <div class="minfo"><img class="mp" src="${poster}" alt="${esc(m.title)}" onerror="this.removeAttribute('src')"><div class="mt">${top ? `<div class="l">${top}</div>` : ""}<h1>${esc(m.title)}</h1>${m.orig_title ? `<div class="l"><b>${esc(m.orig_title)}</b></div>` : ""}${l1}${l2}<div class="ln gen">${esc(m.genre)}</div></div></div>
-  <div class="rrow"><span id="rb" class="bdg">—</span><span class="rn">FilmAz</span><span class="rn mu" id="vc"></span></div>
+  <div class="rrow"><span id="rb" class="bdg">—</span><span class="rn">FilmAz</span>${m.imdb ? `<span class="bdg im">${Number(m.imdb).toFixed(1)}</span><span class="rn">IMDb</span>` : ""}</div>
   <h3 class="rh">Filmə qiymət ver</h3>
-  <div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button data-s="${n}" class="${n<=mine?"on":""}" aria-label="${n} ulduz">★</button>`).join("")}</div>
+  <div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button data-s="${n}" class="${n<=mine?"on":""}" aria-label="${n} ulduz">${STAR}</button>`).join("")}</div>
   <h3 class="rh" style="margin-top:22px">Film</h3>
   <div class="player" id="plr">${player(m.video_url)}</div>
   <h3 class="rh" style="margin-top:22px">Təsvir</h3>
@@ -421,6 +423,7 @@ async function adminView(){
   <label>İl<input id="yr" type="number" min="1900" max="2100" placeholder="2025"></label>
   <label>Yaş həddi<input id="ag" maxlength="6" placeholder="12+"></label>
   <label>Müddət (dəqiqə)<input id="du" type="number" min="1" max="600" placeholder="125"></label>
+  <label>IMDb puanı (0-10, istəyə bağlı)<input id="im" type="number" step="0.1" min="0" max="10" placeholder="7.8"></label>
   <label>Dillər<input id="lg" maxlength="60" placeholder="az, ru, en"></label>
   <label>Keyfiyyət<input id="ql" maxlength="60" placeholder="1080p, 720p"></label>
   <label>Afişa (qalereyadan seç)<input id="pf" type="file" accept="image/*"><small id="pst" style="color:var(--mu)">Şəkil avtomatik 2:3 ölçüsünə kəsilir.</small></label>
@@ -445,7 +448,7 @@ async function adminView(){
   };
   $("#f").onsubmit = async e => {
     e.preventDefault();
-    const v = {title:$("#t").value.trim(), summary:$("#s").value.trim(), genre:$("#gn").value, country:$("#co").value || null, orig_title:$("#ot").value.trim() || null, year:+$("#yr").value || null, age:$("#ag").value.trim() || null, duration:+$("#du").value || null, langs:$("#lg").value.trim() || null, quality:$("#ql").value.trim() || null, poster_url:$("#p").value.trim(), video_url:$("#v").value.trim()};
+    const v = {title:$("#t").value.trim(), summary:$("#s").value.trim(), genre:$("#gn").value, country:$("#co").value || null, orig_title:$("#ot").value.trim() || null, year:+$("#yr").value || null, age:$("#ag").value.trim() || null, duration:+$("#du").value || null, langs:$("#lg").value.trim() || null, quality:$("#ql").value.trim() || null, imdb:$("#im").value ? +$("#im").value : null, poster_url:$("#p").value.trim(), video_url:$("#v").value.trim()};
     if (!safeUrl(v.poster_url) || !safeUrl(v.video_url)) { toast("URL http:// və ya https:// ilə başlamalıdır"); return; }
     const r = editId ? await db.from("movies").update(v).eq("id", editId).select() : await db.from("movies").insert(v).select();
     if (r.error || !r.data || !r.data.length) { toast("Xəta: " + (r.error ? r.error.message : "icazə yoxdur, admin e-poçtu uyğun deyil")); return; }
@@ -456,7 +459,7 @@ async function adminView(){
     const ed = e.target.closest("[data-e]"), de = e.target.closest("[data-d]");
     if (ed) {
       const m = movies.find(x => x.id === ed.dataset.e); if (!m) return;
-      editId = m.id; $("#t").value = m.title; $("#s").value = m.summary; $("#gn").value = m.genre; $("#co").value = m.country || ""; $("#ot").value = m.orig_title || ""; $("#yr").value = m.year || ""; $("#ag").value = m.age || ""; $("#du").value = m.duration || ""; $("#lg").value = m.langs || ""; $("#ql").value = m.quality || ""; $("#p").value = m.poster_url; $("#v").value = m.video_url;
+      editId = m.id; $("#t").value = m.title; $("#s").value = m.summary; $("#gn").value = m.genre; $("#co").value = m.country || ""; $("#ot").value = m.orig_title || ""; $("#yr").value = m.year || ""; $("#ag").value = m.age || ""; $("#du").value = m.duration || ""; $("#lg").value = m.langs || ""; $("#ql").value = m.quality || ""; $("#im").value = m.imdb || ""; $("#p").value = m.poster_url; $("#v").value = m.video_url;
       $("#ft").textContent = "Filmi redaktə et"; $("#sv").textContent = "Yadda saxla"; $("#cn").hidden = false; window.scrollTo(0,0);
     }
     if (de && confirm("Bu film silinsin?")) {
