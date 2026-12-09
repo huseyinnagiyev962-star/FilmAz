@@ -180,6 +180,38 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .rh{font:700 20px/1.2 Georgia,serif;margin:14px 0 6px}
 .actors{display:flex;flex-wrap:wrap;gap:8px}
 .actor{background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--tx)}
+.rh .mu{color:var(--mu);font:500 16px system-ui,sans-serif}
+.cform{display:grid;gap:8px;margin:8px 0 14px}
+.cfoot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cfoot small{color:var(--mu)}
+.cmt{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--ln)}
+.cmt.rep{margin-left:34px}
+.cav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--red));display:grid;place-items:center;font-weight:700;flex:none;color:#fff}
+.cbd{flex:1;min-width:0}
+.cmeta{font-size:13px;color:var(--mu)}.cmeta b{color:var(--tx)}
+.ctxt{margin:4px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.cact{display:flex;gap:14px;flex-wrap:wrap}
+.cact button{background:none;border:0;color:var(--mu);font:inherit;font-size:13px;padding:4px 0;cursor:pointer;display:flex;align-items:center;gap:5px}
+.cact button.on{color:var(--red)}
+.cact svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.cact button.on svg{fill:currentColor}
+.rform{display:grid;gap:8px;margin-top:8px}
+.crow{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px;display:grid;gap:6px;justify-items:start}
+.crow p{overflow-wrap:anywhere}
+.rp{background:var(--red);color:#fff;border-radius:6px;padding:1px 7px;font-size:12px}
+.pf{display:flex;align-items:center;gap:16px;margin:4px 0 18px}
+.pav{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--red));display:grid;place-items:center;flex:none;color:#fff}
+.pav svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pn{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0;flex:1}
+.pn input{width:100%}
+.pnm{font:700 22px/1.2 Georgia,serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stats div{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 6px;text-align:center}
+.stats b{display:block;font:700 22px Georgia,serif}.stats span{font-size:12px;color:var(--mu)}
+.prow{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.prow .ptx{flex:1;min-width:0}.prow .ptx b{display:block;font-size:15px}.prow .ptx span{color:var(--mu);font-size:13px}
+.prow .chev{color:var(--mu);font-size:24px;line-height:1}
+.prow .nbi{flex:none}
 .form .chk{display:flex;align-items:center;gap:10px;color:var(--tx)}
 .form .chk input{width:auto;padding:0}
 .notif .nt b{display:block}
@@ -202,6 +234,7 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <a href="#home" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Əsas</span></a>
 <a href="#search" data-n="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Axtarış</span></a>
 <a href="#foryou" data-n="foryou"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Sizin üçün</span></a>
+<a href="#profile" data-n="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span>Profil</span></a>
 </nav>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
@@ -272,6 +305,7 @@ function skeleton(h){
   if (h.startsWith("#film-")) return '<div class="sk-b sk-l" style="width:60px;margin:6px 0 14px"></div><div class="sk-b sk-play"></div><div class="sk-b sk-l" style="width:55%;height:26px;margin-top:18px"></div><div class="sk-b sk-l w90" style="margin-top:12px"></div>';
   if (h === "#search") return '<div class="sk-b" style="height:46px;border-radius:10px;margin-bottom:20px"></div>' + cards(6);
   if (h === "#foryou") return '<div class="sk-b sk-h"></div>' + cards(4);
+  if (h === "#profile") return '<div class="sk-b" style="height:76px;width:76px;border-radius:50%;margin:4px 0 18px"></div><div class="sk-b" style="height:70px;border-radius:12px;margin-bottom:18px"></div>' + cards(3);
   return '<div class="sk-b sk-hero"></div><div class="sk-b sk-h"></div>' + cards(6);
 }
 
@@ -297,6 +331,7 @@ async function route(){
   if (h.startsWith("#film-")) { setNav(""); return movieView(h.slice(6)); }
   if (h === "#search") { setNav("search"); return searchView(); }
   if (h === "#foryou") { setNav("foryou"); return foryouView(); }
+  if (h === "#profile") { setNav("profile"); return profileView(); }
   setNav("home"); homeView();
 }
 
@@ -392,6 +427,33 @@ function draw(){
   const list = movies.filter(m => (!sr || g==="Hamısı" || gl(m).includes(g)) && (!sr || cg==="Hamısı" || m.country===cg) && (!t || norm(m.title).includes(t) || norm(m.orig_title).includes(t) || norm(m.summary).includes(t)));
   $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p class="msg">${movies.length ? "Film tapılmadı." : "Hələ film əlavə olunmayıb."}</p>`;
 }
+const PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>';
+const myCard = (m, r) => `<a class="rc" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><span class="rt ${r >= 7 ? "g" : r >= 3 ? "y" : "r"}">${r}</span></div><h4>${esc(m.title)}</h4></a>`;
+function profileView(){
+  const name = ls.get("filmaz_name") || "";
+  const saved = favs.filter(id => movies.some(m => m.id === id));
+  const rated = movies.map(m => [m, +ls.get("filmaz_r_" + m.id) || 0]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  const cont = movies.filter(m => getPos(m.id)).length;
+  const st = !pushOK ? "na" : Notification.permission === "denied" ? "denied" : (ls.get("filmaz_push") === "1" && Notification.permission === "granted") ? "on" : "off";
+  const ntxt = {na: "Bu cihazda dəstəklənmir", denied: "Brauzer ayarlarında bağlıdır", on: "Açıqdır", off: "Yeni film olanda xəbər verək"}[st];
+  const nbtn = st === "off" ? '<button class="btn sm" id="pfon" type="button">Aç</button>' : st === "on" ? '<button class="btn ghost sm" id="pfoff" type="button">Bağla</button>' : "";
+  app.innerHTML = `<div class="pf"><div class="pav">${PERSON}</div><div class="pn"><div class="pnm">${esc(name || "Qonaq")}</div><button class="btn ghost sm" id="pedit" type="button">Adı dəyiş</button></div></div>
+  <div class="stats"><div><b>${saved.length}</b><span>Saxlanılan</span></div><div><b>${rated.length}</b><span>Qiymət verilən</span></div><div><b>${cont}</b><span>Davam edən</span></div></div>
+  <div class="prow"><span class="nbi">${BELL}</span><div class="ptx"><b>Yeni film bildirişi</b><span>${ntxt}</span></div>${nbtn}</div>
+  <a class="prow" href="#foryou"><span class="nbi">${BM}</span><div class="ptx"><b>Saxladığım filmlər</b><span>${saved.length} film</span></div><span class="chev">›</span></a>
+  <h2 class="sec" style="margin-top:22px">Qiymət verdiklərim</h2>
+  ${rated.length ? `<div class="hscroll">${rated.map(x => myCard(x[0], x[1])).join("")}</div>` : '<p class="msg" style="padding:20px 0">Hələ heç bir filmə qiymət verməmisiniz.</p>'}`;
+  $("#pedit").onclick = () => {
+    $(".pn").innerHTML = `<input id="pin" maxlength="30" placeholder="Adınız" value="${esc(name)}"><button class="btn sm" id="psv" type="button">Yadda saxla</button>`;
+    $("#pin").focus();
+    $("#psv").onclick = () => { ls.set("filmaz_name", $("#pin").value.trim()); profileView(); };
+  };
+  const on = $("#pfon"); if (on) on.onclick = async () => { await enablePush(); profileView(); };
+  const off = $("#pfoff"); if (off) off.onclick = async () => {
+    try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {}
+    ls.del("filmaz_push"); toast("Bildirişlər bağlandı"); profileView();
+  };
+}
 function foryouView(){
   const saved = favs.map(id => movies.find(m => m.id === id)).filter(Boolean);
   const w = {};
@@ -429,6 +491,70 @@ function showAvg(m){
   b.className = "bdg" + (!m.votes ? "" : v >= 7 ? " g" : v >= 3 ? " y" : " r");
   b.textContent = m.votes ? v.toFixed(1) : "—";
 }
+const ADMIN_EMAIL = "cmusta08@gmail.com";
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+let isAdminS = false, CM = [], cmMovie = null, cmShow = 10, cmReply = null, cmOnlyRep = false;
+const ago = iso => { const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000); if (s < 60) return "indi"; if (s < 3600) return Math.floor(s / 60) + " dəq əvvəl"; if (s < 86400) return Math.floor(s / 3600) + " saat əvvəl"; if (s < 2592000) return Math.floor(s / 86400) + " gün əvvəl"; return new Date(iso).toLocaleDateString("az"); };
+const cmErr = m => { m = String(m || ""); return m.includes("rate") ? "30 saniyə gözləyin" : m.includes("link") ? "Şərhdə link ola bilməz" : m.includes("short") ? "Şərh çox qısadır (ən azı 3 hərf)" : m.includes("long") ? "Şərh çox uzundur (ən çox 500 hərf)" : "Şərh göndərilmədi"; };
+async function refreshAdmin(){ try { const {data:{session}} = await db.auth.getSession(); isAdminS = !!session && String(session.user.email || "").toLowerCase() === ADMIN_EMAIL; } catch (e) { isAdminS = false; } }
+async function sendComment(parent, nameEl, textEl){
+  const name = (nameEl.value || "").trim() || "Qonaq";
+  ls.set("filmaz_name", name === "Qonaq" ? "" : name);
+  const {error} = await db.rpc("add_comment", {p_movie: cmMovie, p_parent: parent, p_user: uid, p_author: name, p_body: textEl.value});
+  if (error) { toast(cmErr(error.message)); return false; }
+  textEl.value = ""; toast("Şərh göndərildi"); await loadComments(); return true;
+}
+async function loadComments(){
+  const box = $("#cm-list"); if (!box) return;
+  const {data, error} = await db.rpc("get_comments", {p_movie: cmMovie, p_user: uid});
+  if (error) { box.innerHTML = '<p class="msg" style="padding:16px 0">Şərhlər yüklənmədi</p>'; return; }
+  CM = data || []; renderComments();
+}
+function renderComments(){
+  const box = $("#cm-list"); if (!box) return;
+  const n = $("#cmn"); if (n) n.textContent = CM.length ? "(" + CM.length + ")" : "";
+  const tops = CM.filter(c => !c.parent_id);
+  const reps = pid => CM.filter(c => c.parent_id === pid).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+  if (!tops.length) { box.innerHTML = '<p class="msg" style="padding:16px 0">Hələ şərh yoxdur. İlk şərhi siz yazın.</p>'; return; }
+  const one = (c, isRep) => `<div class="cmt${isRep ? " rep" : ""}"><div class="cav">${esc((c.author || "?").trim().charAt(0).toUpperCase())}</div><div class="cbd"><div class="cmeta"><b>${esc(c.author)}</b> · ${ago(c.created_at)}</div><p class="ctxt">${esc(c.body)}</p><div class="cact"><button type="button" data-act="like" data-id="${esc(c.id)}" class="${c.liked ? "on" : ""}">${HEART}<span>${c.likes || 0}</span></button>${isRep ? "" : `<button type="button" data-act="reply" data-id="${esc(c.id)}">Cavab ver</button>`}<button type="button" data-act="report" data-id="${esc(c.id)}">Şikayət et</button>${(c.mine || isAdminS) ? `<button type="button" data-act="del" data-id="${esc(c.id)}">Sil</button>` : ""}</div>${cmReply === c.id ? `<div class="rform"><textarea id="rt" rows="2" maxlength="500" placeholder="Cavabınızı yazın..."></textarea><div class="cfoot"><button class="btn ghost sm" type="button" data-act="rcancel">Ləğv et</button><button class="btn sm" type="button" data-act="rsend" data-id="${esc(c.id)}">Göndər</button></div></div>` : ""}</div></div>`;
+  box.innerHTML = tops.slice(0, cmShow).map(c => one(c, false) + reps(c.id).map(r => one(r, true)).join("")).join("") + (tops.length > cmShow ? '<button class="btn ghost sm" id="cm-more" type="button" style="margin-top:10px">Daha çox göstər</button>' : "");
+}
+function initComments(mid){
+  cmMovie = mid; cmShow = 10; cmReply = null; CM = [];
+  const nm = $("#cm-n"), ta = $("#cm-t");
+  nm.value = ls.get("filmaz_name") || "";
+  ta.oninput = () => { $("#cm-c").textContent = ta.value.length + "/500"; };
+  $("#cm-send").onclick = async () => { const b = $("#cm-send"); b.disabled = true; await sendComment(null, nm, ta); b.disabled = false; $("#cm-c").textContent = ta.value.length + "/500"; };
+  $("#cm-list").onclick = async e => {
+    if (e.target.id === "cm-more") { cmShow += 10; renderComments(); return; }
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const act = b.dataset.act, id = b.dataset.id;
+    if (act === "reply") { cmReply = cmReply === id ? null : id; renderComments(); const r = $("#rt"); if (r) r.focus(); }
+    else if (act === "rcancel") { cmReply = null; renderComments(); }
+    else if (act === "rsend") { const ok = await sendComment(id, nm, $("#rt")); if (ok) { cmReply = null; renderComments(); } }
+    else if (act === "like") { const {error} = await db.rpc("toggle_comment_like", {p_id: id, p_user: uid}); if (error) { toast("Alınmadı"); return; } await loadComments(); }
+    else if (act === "report") { if (!confirm("Bu şərh şikayət edilsin?")) return; const {error} = await db.rpc("report_comment", {p_id: id, p_user: uid}); toast(error ? "Göndərilmədi" : "Şikayətiniz qəbul edildi"); }
+    else if (act === "del") {
+      if (!confirm("Şərh silinsin?")) return;
+      const c = CM.find(x => x.id === id);
+      const r = (isAdminS && !(c && c.mine)) ? await db.from("comments").delete().eq("id", id) : await db.rpc("delete_own_comment", {p_id: id, p_user: uid});
+      if (r.error) { toast("Silmək olmadı"); return; }
+      toast("Şərh silindi"); await loadComments();
+    }
+  };
+  refreshAdmin().then(loadComments);
+}
+async function loadAdminComments(){
+  const box = $("#cml"); if (!box) return;
+  $("#cflt").onclick = () => { cmOnlyRep = !cmOnlyRep; loadAdminComments(); };
+  $("#cflt").textContent = cmOnlyRep ? "Hamısını göstər" : "Yalnız şikayətlər";
+  let q = db.from("comments").select("id,movie_id,parent_id,author,body,reports,created_at").order("created_at", {ascending: false}).limit(50);
+  if (cmOnlyRep) q = q.gt("reports", 0);
+  const {data, error} = await q;
+  if (error) { box.innerHTML = '<p class="msg" style="padding:16px 0">Şərhlər yüklənmədi: ' + esc(error.message) + '</p>'; return; }
+  box.innerHTML = (data || []).length ? data.map(c => { const mv = movies.find(x => x.id === c.movie_id); return `<div class="crow"><div class="cmeta"><b>${esc(c.author)}</b> · ${esc(mv ? mv.title : "?")} · ${ago(c.created_at)}${c.parent_id ? " · cavab" : ""}${c.reports ? ` <span class="rp">${c.reports} şikayət</span>` : ""}</div><p>${esc(c.body)}</p><button class="btn ghost sm" data-cd="${esc(c.id)}" type="button">Sil</button></div>`; }).join("") : '<p class="msg" style="padding:16px 0">Şərh yoxdur.</p>';
+  box.onclick = async e => { const b = e.target.closest("[data-cd]"); if (!b || !confirm("Şərh silinsin?")) return; const r = await db.from("comments").delete().eq("id", b.dataset.cd).select(); if (r.error || !r.data.length) { toast("Silmək olmadı"); return; } toast("Şərh silindi"); loadAdminComments(); };
+}
 function movieView(id){
   const m = movies.find(x => x.id === id);
   if (!m) { app.innerHTML = '<p class="msg">Film tapılmadı.</p><p style="text-align:center"><a class="btn" href="#home">Ana səhifə</a></p>'; return; }
@@ -450,8 +576,12 @@ function movieView(id){
   <h3 class="rh" style="margin-top:22px">Film</h3>
   <div class="player" id="plr">${player(m.video_url)}</div>
   <h3 class="rh" style="margin-top:22px">Təsvir</h3>
-  <p class="sum">${esc(m.summary)}</p>${cast.length ? `<h3 class="rh" style="margin-top:22px">Aktyorlar</h3><div class="actors">${cast.map(a => `<span class="actor">${esc(a)}</span>`).join("")}</div>` : ""}`;
+  <p class="sum">${esc(m.summary)}</p>${cast.length ? `<h3 class="rh" style="margin-top:22px">Aktyorlar</h3><div class="actors">${cast.map(a => `<span class="actor">${esc(a)}</span>`).join("")}</div>` : ""}
+  <h3 class="rh" style="margin-top:26px">Şərhlər <span id="cmn" class="mu"></span></h3>
+  <div class="cform"><input id="cm-n" maxlength="30" placeholder="Adınız (istəyə bağlı)" autocomplete="nickname"><textarea id="cm-t" rows="3" maxlength="500" placeholder="Şərhinizi yazın..."></textarea><div class="cfoot"><small id="cm-c">0/500</small><button class="btn sm" id="cm-send" type="button">Göndər</button></div></div>
+  <div id="cm-list"><p class="msg" style="padding:16px 0">Yüklənir...</p></div>`;
   showAvg(m);
+  initComments(m.id);
   const fb = $("#fav"), setF = () => { fb.classList.toggle("on", isFav(id)); fb.setAttribute("aria-label", isFav(id) ? "Saxlanıb" : "Saxla"); };
   setF(); fb.onclick = () => { toggleFav(id); setF(); toast(isFav(id) ? "“Sizin üçün” siyahısına əlavə olundu" : "Siyahıdan çıxarıldı"); };
   $("#shr").onclick = async () => {
@@ -518,7 +648,8 @@ async function adminView(){
   <label>Fragman linki (istəyə bağlı)<input id="tr" type="url" placeholder="https://..."></label>
   <label class="chk"><input type="checkbox" id="pn" checked> Yeni film əlavə olunanda bildiriş göndər</label>
   <div style="display:flex;gap:10px"><button class="btn" id="sv" type="submit">Filmi əlavə et</button><button class="btn ghost" id="cn" type="button" hidden>Ləğv et</button></div></form>
-  <div class="list" id="ls">${movies.length ? movies.map(m => `<div class="row"><img src="${esc(safeUrl(m.poster_url))}" alt="" onerror="this.removeAttribute('src')"><span>${esc(m.title)}</span><button class="btn ghost sm" data-e="${esc(m.id)}">Redaktə</button><button class="btn ghost sm" data-d="${esc(m.id)}">Sil</button></div>`).join("") : '<p class="msg">Hələ film yoxdur.</p>'}</div>`;
+  <div class="list" id="ls">${movies.length ? movies.map(m => `<div class="row"><img src="${esc(safeUrl(m.poster_url))}" alt="" onerror="this.removeAttribute('src')"><span>${esc(m.title)}</span><button class="btn ghost sm" data-e="${esc(m.id)}">Redaktə</button><button class="btn ghost sm" data-d="${esc(m.id)}">Sil</button></div>`).join("") : '<p class="msg">Hələ film yoxdur.</p>'}</div>
+  <h3 class="rh" style="margin-top:28px">Şərhlər</h3><button class="btn ghost sm" id="cflt" type="button">Yalnız şikayətlər</button><div class="list" id="cml"></div>`;
   $("#out").onclick = async () => { await db.auth.signOut(); location.hash = "#home"; };
   const getG = () => [...document.querySelectorAll("#gnb .chip.on")].map(b => b.dataset.gn);
   const setG = arr => document.querySelectorAll("#gnb .chip").forEach(b => b.classList.toggle("on", arr.includes(b.dataset.gn)));
@@ -562,6 +693,7 @@ async function adminView(){
       toast("Film silindi"); loaded = false; adminView();
     }
   };
+  loadAdminComments();
 }
 function loginView(){
   app.innerHTML = `<form class="form login" id="lf"><h3>Admin girişi</h3><label>E-poçt<input id="em" type="email" required autocomplete="username"></label><label>Şifrə<input id="pw" type="password" required autocomplete="current-password"></label><button class="btn" type="submit">Daxil ol</button></form>`;
