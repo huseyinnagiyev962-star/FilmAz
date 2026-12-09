@@ -180,6 +180,9 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .rh{font:700 20px/1.2 Georgia,serif;margin:14px 0 6px}
 .actors{display:flex;flex-wrap:wrap;gap:8px}
 .actor{background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--tx)}
+.form .chk{display:flex;align-items:center;gap:10px;color:var(--tx)}
+.form .chk input{width:auto;padding:0}
+.notif .nt b{display:block}
 .notif{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,rgba(0,181,226,.18),rgba(200,50,60,.18));border:1px solid var(--ln);border-radius:14px;padding:10px 10px 10px 14px;margin-bottom:16px}
 .nbi{width:38px;height:38px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
 .nbi svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -330,18 +333,37 @@ function initHero(n){
   run();
 }
 const newcard = m => `<a class="rc" href="#film-${esc(m.id)}"><div class="poster"><img src="${esc(safeUrl(m.poster_url))}" alt="${esc(m.title)}" loading="lazy" onerror="this.remove()"><span class="nw">YENİ</span></div><h4>${esc(m.title)}</h4></a>`;
+const VAPID_PUBLIC = "BDNC56heSiXdreJ_ZxvHxHG-k_GfSdsz1-6zFRHaZLq8Jc4p8PGU07i-5zz82Rg1lFKy9mcPvTMU9c_Xz_-MJ9s";
+const pushOK = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const b64u = s => { const p = "=".repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+async function enablePush(){
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { toast("Bildiriş icazəsi verilmədi"); return false; }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC)});
+    const j = sub.toJSON();
+    const {error} = await db.rpc("save_push_sub", {p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth});
+    if (error) throw error;
+    ls.set("filmaz_push", "1"); toast("Bildirişlər açıldı"); return true;
+  } catch (e) { toast("Bildirişləri açmaq mümkün olmadı"); return false; }
+}
+const showPushCard = () => pushOK && ls.get("filmaz_push") !== "1" && Notification.permission !== "denied" && Date.now() - (+ls.get("filmaz_push_dis") || 0) > 7 * 864e5;
 function homeView(){
   const feat = [...movies].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 5);
   const top = movies.filter(m => m.votes > 0).sort((a, b) => b.avg_rating - a.avg_rating || b.votes - a.votes).slice(0, 10);
   const nw = movies.filter(isNew).sort((a, b) => addedAt(b) - addedAt(a));
   const banner = nw.length ? `<div class="notif" id="notif"><span class="nbi">${BELL}</span><a class="nt" href="#film-${esc(nw[0].id)}"><b>${nw.length === 1 ? "Yeni film əlavə olundu" : nw.length + " yeni film əlavə olundu"}</b><span>${esc(nw.slice(0, 3).map(m => m.title).join(", "))}${nw.length > 3 ? " və s." : ""}</span></a><button class="nx2" id="nclose" type="button" aria-label="Bağla">✕</button></div>` : "";
+  const pcard = showPushCard() ? `<div class="notif" id="pcard"><span class="nbi">${BELL}</span><div class="nt"><b>Yeni film bildirişi</b><span>Yeni film olanda xəbər verək</span></div><button class="btn sm" id="pon" type="button">Aç</button><button class="nx2" id="pdis" type="button" aria-label="Bağla">✕</button></div>` : "";
   const cont = movies.map(m => [m, getPos(m.id)]).filter(x => x[1]).sort((a, b) => b[1].ts - a[1].ts);
-  app.innerHTML = banner + (feat.length ? heroHTML(feat) : "") +
+  app.innerHTML = banner + pcard + (feat.length ? heroHTML(feat) : "") +
     (nw.length ? `<h2 class="sec">Yeni əlavə olunanlar</h2><div class="hscroll">${nw.slice(0, 10).map(newcard).join("")}</div>` : "") +
     (cont.length ? `<h2 class="sec">İzləməyə davam et</h2><div class="hscroll" id="cont">${cont.map(x => rcard(x[0], x[1])).join("")}</div>` : "") +
     (top.length ? `<h2 class="sec">Ən yüksək reytinqli filmlər</h2><div class="hscroll">${top.map(topcard).join("")}</div>` : "") +
     `<h2 class="sec">Bütün filmlər</h2><div class="grid" id="grid"></div>`;
   if (feat.length) initHero(feat.length);
+  const pon = $("#pon"); if (pon) pon.onclick = async () => { if (await enablePush()) homeView(); };
+  const pdis = $("#pdis"); if (pdis) pdis.onclick = () => { ls.set("filmaz_push_dis", String(Date.now())); homeView(); };
   const nc = $("#nclose"); if (nc) nc.onclick = () => { markAllSeen(); homeView(); };
   const c = $("#cont");
   if (c) c.onclick = e => { const b = e.target.closest("[data-clr]"); if (!b) return; e.preventDefault(); ls.del("filmaz_pos_" + b.dataset.clr); homeView(); };
@@ -494,6 +516,7 @@ async function adminView(){
   <label>Afişa URL (qalereyadan seçsəniz avtomatik dolur)<input id="p" type="url" required placeholder="https://..."></label>
   <label>Video URL (YouTube, Vimeo və ya .mp4)<input id="v" type="url" required placeholder="https://..."></label>
   <label>Fragman linki (istəyə bağlı)<input id="tr" type="url" placeholder="https://..."></label>
+  <label class="chk"><input type="checkbox" id="pn" checked> Yeni film əlavə olunanda bildiriş göndər</label>
   <div style="display:flex;gap:10px"><button class="btn" id="sv" type="submit">Filmi əlavə et</button><button class="btn ghost" id="cn" type="button" hidden>Ləğv et</button></div></form>
   <div class="list" id="ls">${movies.length ? movies.map(m => `<div class="row"><img src="${esc(safeUrl(m.poster_url))}" alt="" onerror="this.removeAttribute('src')"><span>${esc(m.title)}</span><button class="btn ghost sm" data-e="${esc(m.id)}">Redaktə</button><button class="btn ghost sm" data-d="${esc(m.id)}">Sil</button></div>`).join("") : '<p class="msg">Hələ film yoxdur.</p>'}</div>`;
   $("#out").onclick = async () => { await db.auth.signOut(); location.hash = "#home"; };
@@ -523,6 +546,7 @@ async function adminView(){
     const r = editId ? await db.from("movies").update(v).eq("id", editId).select() : await db.from("movies").insert(v).select();
     if (r.error || !r.data || !r.data.length) { toast("Xəta: " + (r.error ? r.error.message : "icazə yoxdur, admin e-poçtu uyğun deyil")); return; }
     toast(editId ? "Film yeniləndi" : "Film əlavə olundu");
+    if (!editId && $("#pn").checked) db.functions.invoke("notify-new-movie", {body: {movie_id: r.data[0].id}}).then(x => { if (x.error) toast("Film əlavə olundu, amma bildiriş göndərilmədi"); else toast("Bildirişlər göndərildi: " + ((x.data && x.data.sent) || 0)); }).catch(() => {});
     editId = null; loaded = false; adminView();
   };
   $("#ls").onclick = async e => {
